@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetSecure - Security Assessment Workbench (Demo)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Demo Mode Top Disclaimer Banner -->
+    <div class="demo-disclaimer-banner">
+        <span class="demo-badge-inline">DEMO MODE</span>
+        <span>Demonstration data only — no network scanning is performed.</span>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation Rail -->
+        <nav class="nav-rail">
+            <div class="brand-section">
+                <div class="brand-title">
+                    <span class="brand-icon">🛡️</span> NetSecure
+                </div>
+                <div class="brand-subtitle">Workbench <span class="demo-badge-inline">DEMO</span></div>
+            </div>
+            
+            <ul class="nav-list">
+                <li class="nav-item active">
+                    <a href="index.html">
+                        <span>📊</span> Overview
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="scan.html">
+                        <span>🎯</span> New Assessment
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="history.html">
+                        <span>📜</span> History
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-status">
+                <div class="status-label">RECENT TARGETS</div>
+                <ul id="recent-targets-list" style="list-style: none; font-size: 11px; padding-top: 4px;">
+                    <li class="text-muted">Loading...</li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-status">
+                <div class="status-label">SYSTEM STATUS</div>
+                <div class="status-value" id="status-api">
+                    <span class="status-dot"></span> DEMO MODE
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <!-- Top Workbench Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    Security Operations Center / Overview
+                </div>
+                <div class="header-controls">
+                    <div class="system-status">
+                        <span class="status-dot"></span>
+                        <span id="header-system-status">DEMO MODE ACTIVE</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Viewport Page Content -->
+            <div class="page-workspace">
+                <div class="grid-3col">
+                    <div class="workbench-card">
+                        <div class="card-header">
+                            <span class="card-title">TOTAL ASSESSMENTS</span>
+                            <span>📁</span>
+                        </div>
+                        <div style="font-size: 28px; font-weight: 700; color: var(--text-bright);" id="stat-total">3</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Demonstration baseline</div>
+                    </div>
+                    
+                    <div class="workbench-card">
+                        <div class="card-header">
+                            <span class="card-title">COMPLETED SCANS</span>
+                            <span>✅</span>
+                        </div>
+                        <div style="font-size: 28px; font-weight: 700; color: var(--accent-green);" id="stat-completed">3</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Static simulation data</div>
+                    </div>
+                    
+                    <div class="workbench-card">
+                        <div class="card-header">
+                            <span class="card-title">SECURITY FINDINGS</span>
+                            <span>⚠️</span>
+                        </div>
+                        <div style="font-size: 28px; font-weight: 700; color: var(--accent-amber);" id="stat-findings">8</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Evidence-based rules</div>
+                    </div>
+                </div>
+
+                <!-- Recent Assessments Table -->
+                <div class="workbench-card">
+                    <div class="card-header">
+                        <span class="card-title">RECENT ASSESSMENTS</span>
+                        <a href="scan.html" class="btn btn-primary" style="font-size: 11px; padding: 4px 10px;">+ New Assessment</a>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Scan ID</th>
+                                <th>Target</th>
+                                <th>Profile</th>
+                                <th>Status</th>
+                                <th>Date / Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-scans-body">
+                            <!-- Populated via demo-data.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/demo-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

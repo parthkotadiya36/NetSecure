@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetSecure - New Assessment (Demo)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Demo Mode Top Disclaimer Banner -->
+    <div class="demo-disclaimer-banner">
+        <span class="demo-badge-inline">DEMO MODE</span>
+        <span>Demonstration data only — no network scanning is performed.</span>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation Rail -->
+        <nav class="nav-rail">
+            <div class="brand-section">
+                <div class="brand-title">
+                    <span class="brand-icon">🛡️</span> NetSecure
+                </div>
+                <div class="brand-subtitle">Workbench <span class="demo-badge-inline">DEMO</span></div>
+            </div>
+            
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="index.html">
+                        <span>📊</span> Overview
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="scan.html">
+                        <span>🎯</span> New Assessment
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="history.html">
+                        <span>📜</span> History
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-status">
+                <div class="status-label">RECENT TARGETS</div>
+                <ul id="recent-targets-list" style="list-style: none; font-size: 11px; padding-top: 4px;">
+                    <li class="text-muted">Loading...</li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-status">
+                <div class="status-label">SYSTEM STATUS</div>
+                <div class="status-value" id="status-api">
+                    <span class="status-dot"></span> DEMO MODE
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    Security Operations Center / New Assessment
+                </div>
+                <div class="header-controls">
+                    <div class="system-status">
+                        <span class="status-dot"></span>
+                        <span id="header-system-status">DEMO MODE ACTIVE</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-workspace">
+                <div class="workbench-card" style="max-width: 700px; margin: 0 auto;">
+                    <div class="card-header">
+                        <span class="card-title">NEW ASSESSMENT CONTROL</span>
+                        <span class="badge info">DEMO MODE</span>
+                    </div>
+
+                    <div style="background-color: rgba(210, 153, 34, 0.1); border: 1px solid var(--accent-amber); padding: 12px; border-radius: 4px; margin-bottom: 20px; font-size: 12px; color: var(--accent-amber);">
+                        <strong>Notice:</strong> Live network scanning is disabled in public demo mode. Click <strong>"View Demo Assessment"</strong> below to explore a pre-calculated security assessment for target <code>demo.internal</code>.
+                    </div>
+
+                    <form id="scan-form">
+                        <div class="form-group">
+                            <label class="form-label">TARGET IP / HOSTNAME</label>
+                            <input type="text" id="target" class="form-control" value="demo.internal" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">ASSESSMENT PROFILE</label>
+                            <select id="scan_profile" class="form-control" disabled>
+                                <option value="quick">Quick Scan (Top Ports)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-main); cursor: not-allowed;">
+                                <input type="checkbox" id="authorize" checked disabled>
+                                I explicitly confirm I am authorized to perform security testing on this network target.
+                            </label>
+                        </div>
+
+                        <div style="margin-top: 24px;">
+                            <button type="button" id="submit-btn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 10px;">
+                                View Demo Assessment (demo.internal)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/demo-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

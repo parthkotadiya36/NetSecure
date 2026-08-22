@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetSecure - Assessment Results (Demo)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Demo Mode Top Disclaimer Banner -->
+    <div class="demo-disclaimer-banner">
+        <span class="demo-badge-inline">DEMO MODE</span>
+        <span>Demonstration data only — no network scanning is performed.</span>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation Rail -->
+        <nav class="nav-rail">
+            <div class="brand-section">
+                <div class="brand-title">
+                    <span class="brand-icon">🛡️</span> NetSecure
+                </div>
+                <div class="brand-subtitle">Workbench <span class="demo-badge-inline">DEMO</span></div>
+            </div>
+            
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="index.html">
+                        <span>📊</span> Overview
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="scan.html">
+                        <span>🎯</span> New Assessment
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="history.html">
+                        <span>📜</span> History
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-status">
+                <div class="status-label">RECENT TARGETS</div>
+                <ul id="recent-targets-list" style="list-style: none; font-size: 11px; padding-top: 4px;">
+                    <li class="text-muted">Loading...</li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-status">
+                <div class="status-label">SYSTEM STATUS</div>
+                <div class="status-value" id="status-api">
+                    <span class="status-dot"></span> DEMO MODE
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    Security Operations Center / Assessment Results
+                </div>
+                <div class="header-controls">
+                    <a id="btn-report" href="report.html?id=demo-scan-1001" class="btn btn-secondary" style="font-size: 11px;">
+                        📄 View Security Report
+                    </a>
+                    <div class="system-status">
+                        <span class="status-dot"></span>
+                        <span id="header-system-status">DEMO MODE ACTIVE</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-workspace">
+                <!-- Summary Card -->
+                <div class="workbench-card" style="margin-bottom: 20px;">
+                    <div class="card-header">
+                        <span class="card-title">ASSESSMENT METADATA</span>
+                        <span class="badge completed" id="summary-status">COMPLETED</span>
+                    </div>
+
+                    <div class="grid-3col" style="margin-bottom: 0;">
+                        <div>
+                            <div class="text-muted" style="font-size: 11px;">TARGET HOST</div>
+                            <div style="font-size: 16px; font-weight: 700; color: var(--text-bright);" id="summary-target">demo.internal</div>
+                        </div>
+                        <div>
+                            <div class="text-muted" style="font-size: 11px;">PROFILE</div>
+                            <div style="font-size: 16px; font-weight: 700; color: var(--accent-blue);" id="summary-profile">quick</div>
+                        </div>
+                        <div>
+                            <div class="text-muted" style="font-size: 11px;">COMPLETED TIME</div>
+                            <div style="font-size: 14px; font-weight: 600; color: var(--text-main);" id="summary-time">N/A</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Grid -->
+                <div class="grid-3col">
+                    <div class="workbench-card">
+                        <div class="card-header">
+                            <span class="card-title">HOSTS DISCOVERED</span>
+                            <span>💻</span>
+                        </div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--text-bright);" id="stat-hosts">1</div>
+                    </div>
+                    <div class="workbench-card">
+                        <div class="card-header">
+                            <span class="card-title">OPEN PORTS</span>
+                            <span>🔌</span>
+                        </div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--accent-blue);" id="stat-ports">3</div>
+                    </div>
+                    <div class="workbench-card">
+                        <div class="card-header">
+                            <span class="card-title">SECURITY FINDINGS</span>
+                            <span>⚠️</span>
+                        </div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--accent-amber);" id="stat-findings">3</div>
+                    </div>
+                </div>
+
+                <!-- Host Visualization Tree -->
+                <div class="workbench-card" style="margin-bottom: 20px;">
+                    <div class="card-header">
+                        <span class="card-title">NETWORK DISCOVERY (HOST TREE)</span>
+                    </div>
+                    <pre class="network-tree" id="network-vis-container">Loading tree...</pre>
+                </div>
+
+                <!-- Security Findings Block -->
+                <div class="workbench-card">
+                    <div class="card-header">
+                        <span class="card-title">EVIDENCE-BASED RISK FINDINGS</span>
+                    </div>
+                    <div id="findings-list">
+                        <!-- Populated via demo-data.js -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/demo-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

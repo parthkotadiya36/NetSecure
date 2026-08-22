@@ -1,5 +1,11 @@
 # NetSecure: Network Security Assessment Dashboard
 
+## Live Demo
+🌐 **[Open NetSecure Interactive Live Demo](https://parthkotadiya36.github.io/NetSecure/)**
+📁 **[View Repository Source Code](https://github.com/parthkotadiya36/NetSecure)**
+
+> **Note**: The public live demo runs entirely in the browser using static, deterministic demonstration data. It does **not** execute network scans, call backend APIs, or access system services.
+
 ## 1. Overview
 NetSecure is a professional, educational network security assessment dashboard designed for authorized network discovery and service enumeration within isolated cybersecurity labs. It provides a secure, structured interface for initiating Nmap scans, parsing results into actionable intelligence, and generating evidence-based security reports.
 
