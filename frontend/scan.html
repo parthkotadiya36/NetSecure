@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetSecure - New Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="brand">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                NETSECURE <span class="text-muted" style="font-weight: 400; margin-left: 8px;">Network Security Assessment</span>
+            </div>
+            <div class="system-status">
+                <span class="status-dot" id="header-system-dot"></span>
+                <span id="header-system-status">CONNECTING...</span>
+            </div>
+        </header>
+
+        <!-- Navigation Rail -->
+        <nav class="nav-rail">
+            <a href="index.html" class="nav-item" title="Overview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Overview</span>
+            </a>
+            <a href="scan.html" class="nav-item active" title="New Assessment">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                <span>New Assessment</span>
+            </a>
+            <a href="history.html" class="nav-item" title="History">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"></path><circle cx="12" cy="12" r="10"></circle></svg>
+                <span>History</span>
+            </a>
+        </nav>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <h1 class="page-title">New Assessment</h1>
+            <p class="page-subtitle">Configure an authorized network security assessment.</p>
+            
+            <div id="form-container" style="max-width: 650px;">
+                <form id="scan-form">
+                    
+                    <!-- TARGET AREA -->
+                    <div class="section-title">Target</div>
+                    
+                    <div class="input-group">
+                        <label class="form-label">Target type</label>
+                        <div class="segmented-control">
+                            <input type="radio" id="type-ip" name="target_type" class="segment-radio" checked>
+                            <label for="type-ip" class="segment-label">IP ADDRESS</label>
+                            
+                            <input type="radio" id="type-host" name="target_type" class="segment-radio">
+                            <label for="type-host" class="segment-label">HOSTNAME</label>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="form-label" for="target">Target field</label>
+                        <input type="text" id="target" class="form-input mono" placeholder="192.168.1.10" required>
+                        <p id="target-helper" class="helper-text">Enter an authorized IP address or hostname.</p>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="form-label">Quick Target</label>
+                        <div class="shortcut-group">
+                            <button type="button" class="shortcut-btn" id="btn-this-computer">This Computer</button>
+                            <button type="button" class="shortcut-btn" id="btn-lab-target">Lab Target</button>
+                        </div>
+                    </div>
+
+                    <br>
+                    
+                    <!-- SCAN PROFILE AREA -->
+                    <div class="section-title">Scan Profile</div>
+                    
+                    <div class="profile-grid">
+                        <div class="profile-block selected" data-profile="quick">
+                            <div class="profile-title">Quick</div>
+                            <div class="profile-desc">Fast assessment of commonly used ports.</div>
+                        </div>
+                        <div class="profile-block" data-profile="service_detection">
+                            <div class="profile-title">Service Detection</div>
+                            <div class="profile-desc">Attempts to identify services and versions.</div>
+                        </div>
+                        <div class="profile-block" data-profile="full_tcp">
+                            <div class="profile-title">Full TCP</div>
+                            <div class="profile-desc">Scans all 65535 TCP ports. Takes considerably longer.</div>
+                        </div>
+                    </div>
+                    <!-- Hidden input to store selected profile -->
+                    <input type="hidden" id="profile" value="quick" required>
+
+                    <br>
+
+                    <!-- AUTHORIZATION AREA -->
+                    <div class="section-title">Authorization</div>
+                    
+                    <div class="auth-box">
+                        <input type="checkbox" id="authorize" required>
+                        <div>
+                            <label for="authorize">I confirm that I am explicitly authorized to assess this target.</label>
+                            <p class="auth-desc">Only assess systems you own or have explicit permission to test.</p>
+                        </div>
+                    </div>
+
+                    <div id="form-error" class="error-msg hidden" style="margin-bottom: 16px; padding: 8px; border: 1px solid var(--error); background: rgba(244,67,54,0.1);"></div>
+
+                    <div style="margin-top: 24px;">
+                        <button type="submit" id="submit-btn" class="btn btn-primary" disabled>
+                            Start Assessment
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- SCANNING MONITOR STATE -->
+            <div id="status-container" class="hidden" style="max-width: 650px;">
+                <div class="section-title">Assessment Running</div>
+                
+                <div style="background-color: var(--bg-surface-alt); border: 1px solid var(--border); padding: 16px; margin-bottom: 24px;">
+                    <div class="flex" style="margin-bottom: 8px;">
+                        <div style="width: 120px; color: var(--text-secondary); font-size: 12px; font-weight: 600;">TARGET</div>
+                        <div id="status-target" class="mono-text" style="color: #fff;"></div>
+                    </div>
+                    <div class="flex" style="margin-bottom: 8px;">
+                        <div style="width: 120px; color: var(--text-secondary); font-size: 12px; font-weight: 600;">PROFILE</div>
+                        <div id="status-profile" style="color: #fff; text-transform: uppercase;"></div>
+                    </div>
+                    <div class="flex">
+                        <div style="width: 120px; color: var(--text-secondary); font-size: 12px; font-weight: 600;">STATUS</div>
+                        <div id="status-text" class="status-running mono-text" style="font-weight: 600;">RUNNING</div>
+                    </div>
+                </div>
+                
+                <hr style="border: 0; border-bottom: 1px solid var(--border); margin-bottom: 16px;">
+                
+                <div class="flex items-center gap-2" style="font-size: 12px; font-family: var(--font-mono); color: var(--text-secondary);">
+                    <span id="status-spinner" class="spinner"></span>
+                    <span id="status-msg">NMAP PROCESS ACTIVE...</span>
+                </div>
+                
+                <div id="status-error" class="error-msg hidden" style="margin-top: 16px; padding: 8px; border: 1px solid var(--error); background: rgba(244,67,54,0.1);"></div>
+            </div>
+        </main>
+
+        <!-- Context Panel -->
+        <aside class="context-panel">
+            <div class="context-block">
+                <div class="section-title">System Status</div>
+                <ul class="context-list">
+                    <li class="flex justify-between items-center">
+                        <span class="text-muted">API Core</span>
+                        <span id="status-api" class="mono-text"><span class="spinner" style="width: 10px; height: 10px;"></span></span>
+                    </li>
+                    <li class="flex justify-between items-center">
+                        <span class="text-muted">Database</span>
+                        <span class="mono-text"><span class="status-dot"></span> Active</span>
+                    </li>
+                    <li class="flex justify-between items-center">
+                        <span class="text-muted">Scanner Engine</span>
+                        <span class="mono-text"><span class="status-dot"></span> Ready</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="context-block">
+                <div class="section-title">Recent Targets</div>
+                <ul class="context-list" id="recent-targets-list">
+                    <li class="text-muted"><span class="spinner" style="width: 10px; height: 10px;"></span> Loading...</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/scan.js"></script>
+</body>
+</html>
