@@ -1,5 +1,5 @@
 from pydantic import BaseModel, ConfigDict
-from typing import List, Optional
+from typing import List, Literal, Optional
 from datetime import datetime
 
 class HealthResponse(BaseModel):
@@ -63,3 +63,17 @@ class FindingResponse(BaseModel):
     recommendation: str
     model_config = ConfigDict(from_attributes=True)
 
+
+class DriftMetric(BaseModel):
+    name: str
+    current: int
+    median: Optional[float]
+    delta: Optional[float]
+
+
+class DriftResponse(BaseModel):
+    status: Literal["typical", "unusual", "insufficient_history"]
+    baseline_size: int
+    minimum_history: int
+    tail_fraction: Optional[float]
+    metrics: List[DriftMetric]

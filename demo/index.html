@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NetSecure - Security Assessment Workbench (Demo)</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/workbench.css">
 </head>
 <body>
     <!-- Demo Mode Top Disclaimer Banner -->
@@ -18,25 +19,25 @@
         <nav class="nav-rail">
             <div class="brand-section">
                 <div class="brand-title">
-                    <span class="brand-icon">🛡️</span> NetSecure
+                    <span class="brand-icon" aria-hidden="true">N</span> NetSecure
                 </div>
-                <div class="brand-subtitle">Workbench <span class="demo-badge-inline">DEMO</span></div>
+                <div class="brand-subtitle">Assessment workspace</div>
             </div>
-            
+
             <ul class="nav-list">
                 <li class="nav-item active">
                     <a href="index.html">
-                        <span>📊</span> Overview
+                        Overview
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="scan.html">
-                        <span>🎯</span> New Assessment
+                        New Assessment
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="history.html">
-                        <span>📜</span> History
+                        History
                     </a>
                 </li>
             </ul>
@@ -47,7 +48,7 @@
                     <li class="text-muted">Loading...</li>
                 </ul>
             </div>
-            
+
             <div class="sidebar-status">
                 <div class="status-label">SYSTEM STATUS</div>
                 <div class="status-value" id="status-api">
@@ -73,32 +74,61 @@
 
             <!-- Viewport Page Content -->
             <div class="page-workspace">
+                <div class="overview-head">
+                    <h1>Assessment overview</h1>
+                    <a class="btn btn-secondary" href="https://github.com/parthkotadiya36/NetSecure">View on GitHub</a>
+                </div>
+                <p class="intro">Choose a report to explore three scenarios with synthetic baselines. No live model runs in this demo.</p>
+                <section id="drift-panel" class="drift" aria-label="Historical comparison" hidden>
+                    <div class="drift-head">
+                        <span class="eyebrow">REPORT COMPARISON &nbsp; / &nbsp; K-NN</span>
+                        <select id="drift-report" aria-label="Compare a completed assessment"></select>
+                    </div>
+                    <div class="drift-grid">
+                        <div aria-live="polite">
+                            <h2 id="drift-status"></h2>
+                            <p id="drift-message"></p>
+                            <div class="drift-actions">
+                                <a class="btn btn-primary" id="drift-link" hidden>Open report details →</a>
+                                <button class="btn btn-secondary" id="drift-save" title="Download counts without a target or report ID" hidden>Save JSON</button>
+                            </div>
+                        </div>
+                        <div id="drift-bars"></div>
+                    </div>
+                    <details id="drift-explain" hidden>
+                        <summary>How to read this comparison</summary>
+                        <p>All bars share one count scale. A white tick marks its historical median when available.
+                        The nearest-neighbor model compares the three counts together.
+                        <span id="drift-rank"></span>A small tail fraction means the combination is unusual in this history. It does not estimate the probability of an attack.</p>
+                        <p>The JSON export includes aggregate counts without identifiers. Check it before sharing.</p>
+                    </details>
+                </section>
                 <div class="grid-3col">
                     <div class="workbench-card">
                         <div class="card-header">
                             <span class="card-title">TOTAL ASSESSMENTS</span>
-                            <span>📁</span>
+
                         </div>
                         <div style="font-size: 28px; font-weight: 700; color: var(--text-bright);" id="stat-total">3</div>
-                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Demonstration baseline</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Saved examples</div>
                     </div>
-                    
+
                     <div class="workbench-card">
                         <div class="card-header">
                             <span class="card-title">COMPLETED SCANS</span>
-                            <span>✅</span>
+
                         </div>
                         <div style="font-size: 28px; font-weight: 700; color: var(--accent-green);" id="stat-completed">3</div>
-                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Static simulation data</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Across three profiles</div>
                     </div>
-                    
+
                     <div class="workbench-card">
                         <div class="card-header">
                             <span class="card-title">SECURITY FINDINGS</span>
-                            <span>⚠️</span>
+
                         </div>
                         <div style="font-size: 28px; font-weight: 700; color: var(--accent-amber);" id="stat-findings">8</div>
-                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Evidence-based rules</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Across all reports</div>
                     </div>
                 </div>
 
@@ -108,8 +138,8 @@
                         <span class="card-title">RECENT ASSESSMENTS</span>
                         <a href="scan.html" class="btn btn-primary" style="font-size: 11px; padding: 4px 10px;">+ New Assessment</a>
                     </div>
-                    
-                    <table class="data-table">
+
+                    <div class="table-wrapper" tabindex="0" role="region" aria-label="Saved assessments"><table class="data-table">
                         <thead>
                             <tr>
                                 <th>Scan ID</th>
@@ -123,13 +153,14 @@
                         <tbody id="recent-scans-body">
                             <!-- Populated via demo-data.js -->
                         </tbody>
-                    </table>
+                    </table></div>
                 </div>
             </div>
         </main>
     </div>
 
     <script src="js/demo-data.js"></script>
+    <script src="js/drift.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

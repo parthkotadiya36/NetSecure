@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const urlParams = new URLSearchParams(window.location.search);
     const scanId = urlParams.get('id');
     
-    if (!scanId) {
+    if (!scanId || !/^[a-z0-9_-]+$/i.test(scanId)) {
         hideLoading('loading');
         showError('error-container', 'No scan ID provided in URL.');
         return;
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         visHtml += `
                             <div class="tree-node">
                                 <span class="tree-branch">${branchChar}</span>
-                                <span class="tree-port">${escapeHtml(port.protocol).toUpperCase()} / ${port.port}</span>
+                                <span class="tree-port">${escapeHtml(port.protocol).toUpperCase()} / ${escapeHtml(port.port)}</span>
                                 <span class="tree-state ${stateClass}">[${escapeHtml(port.state).toUpperCase()}]</span>
                                 <span class="tree-service">${serviceName}</span>
                             </div>
@@ -111,12 +111,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const div = document.createElement('div');
                 div.className = `finding-block`;
                 
-                const badgeClass = getSeverityClass(f.severity);
+                const badgeClass = escapeHtml(getSeverityClass(f.severity));
                 
                 div.innerHTML = `
                     <div class="finding-header">
                         <div class="finding-title">${escapeHtml(f.title).toUpperCase()}</div>
-                        <span class="badge severity-${badgeClass}">${f.severity}</span>
+                        <span class="badge severity-${badgeClass}">${escapeHtml(f.severity)}</span>
                     </div>
                     <div class="finding-body">
                         <div class="finding-label">Description</div>

@@ -118,3 +118,23 @@ window.NETSECURE_DEMO_DATA = {
         ]
     }
 };
+
+// Illustrative outputs for three scenarios. These historical reference sets
+// are synthetic and separate from the three clickable archive entries.
+function demoComparison(id) {
+    const report = window.NETSECURE_DEMO_DATA.scans.find(row => row.id === id);
+    const examples = {
+        'demo-scan-1001': ['unusual', 9, 0.1, [1, 2, 1]],
+        'demo-scan-1000': ['typical', 9, 1, [1, 2, 2]],
+        'demo-scan-0999': ['insufficient_history', 0, null, [null, null, null]]
+    };
+    const [status, baseline_size, tail_fraction, medians] = examples[id];
+    const counts = [report.hosts_count, report.ports_count, report.findings_count];
+    return {
+        status, baseline_size, minimum_history: 9, tail_fraction,
+        metrics: ['Hosts', 'Open ports', 'Findings'].map((name, i) => ({
+            name, current: counts[i], median: medians[i],
+            delta: medians[i] === null ? null : counts[i] - medians[i]
+        }))
+    };
+}

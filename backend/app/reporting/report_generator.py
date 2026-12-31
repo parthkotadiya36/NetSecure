@@ -1,5 +1,6 @@
 import os
 import html
+import re
 from datetime import datetime, timezone
 from backend.app.database.models import Scan, ScanStatus, FindingSeverity
 
@@ -87,7 +88,7 @@ def generate_report(scan: Scan) -> str:
     completed = scan.completed_at.strftime("%Y-%m-%d %H:%M:%S UTC") if scan.completed_at else "N/A"
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
-    # Replace placeholders safely using simple replace to avoid CSS brace conflicts
+    # Expand the original template once. User text may contain literal placeholders.
     replacements = {
         "{target}": html.escape(scan.target),
         "{scan_profile}": html.escape(scan.scan_profile),
@@ -105,8 +106,4 @@ def generate_report(scan: Scan) -> str:
         "{generation_time}": now
     }
     
-    report_html = template
-    for key, val in replacements.items():
-        report_html = report_html.replace(key, val)
-    
-    return report_html
+    return re.sub(r"\{[a-z_]+\}", lambda m: replacements.get(m[0], m[0]), template)

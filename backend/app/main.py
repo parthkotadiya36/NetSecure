@@ -26,3 +26,19 @@ app.add_middleware(
 # Register API routes
 app.include_router(health.router, prefix="/api", tags=["Health"])
 app.include_router(scans.router, prefix="/api/scans", tags=["Scans"])
+
+
+@app.middleware("http")
+async def private_responses(request, call_next):
+    """Do not cache local report data or allow executable content in exports."""
+    response = await call_next(request)
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "private, no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        if response.headers.get("content-type", "").startswith("text/html"):
+            response.headers["Content-Security-Policy"] = (
+                "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; "
+                "frame-ancestors 'none'; form-action 'none'"
+            )
+    return response

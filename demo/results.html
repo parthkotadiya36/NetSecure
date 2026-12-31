@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NetSecure - Assessment Results (Demo)</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/workbench.css">
 </head>
 <body>
     <!-- Demo Mode Top Disclaimer Banner -->
@@ -18,25 +19,25 @@
         <nav class="nav-rail">
             <div class="brand-section">
                 <div class="brand-title">
-                    <span class="brand-icon">🛡️</span> NetSecure
+                    <span class="brand-icon" aria-hidden="true">N</span> NetSecure
                 </div>
-                <div class="brand-subtitle">Workbench <span class="demo-badge-inline">DEMO</span></div>
+                <div class="brand-subtitle">Assessment workspace</div>
             </div>
-            
+
             <ul class="nav-list">
                 <li class="nav-item">
                     <a href="index.html">
-                        <span>📊</span> Overview
+                        Overview
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="scan.html">
-                        <span>🎯</span> New Assessment
+                        New Assessment
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="history.html">
-                        <span>📜</span> History
+                        History
                     </a>
                 </li>
             </ul>
@@ -47,7 +48,7 @@
                     <li class="text-muted">Loading...</li>
                 </ul>
             </div>
-            
+
             <div class="sidebar-status">
                 <div class="status-label">SYSTEM STATUS</div>
                 <div class="status-value" id="status-api">
@@ -64,7 +65,7 @@
                 </div>
                 <div class="header-controls">
                     <a id="btn-report" href="report.html?id=demo-scan-1001" class="btn btn-secondary" style="font-size: 11px;">
-                        📄 View Security Report
+                        View Security Report
                     </a>
                     <div class="system-status">
                         <span class="status-dot"></span>
@@ -102,21 +103,21 @@
                     <div class="workbench-card">
                         <div class="card-header">
                             <span class="card-title">HOSTS DISCOVERED</span>
-                            <span>💻</span>
+
                         </div>
                         <div style="font-size: 24px; font-weight: 700; color: var(--text-bright);" id="stat-hosts">1</div>
                     </div>
                     <div class="workbench-card">
                         <div class="card-header">
                             <span class="card-title">OPEN PORTS</span>
-                            <span>🔌</span>
+
                         </div>
                         <div style="font-size: 24px; font-weight: 700; color: var(--accent-blue);" id="stat-ports">3</div>
                     </div>
                     <div class="workbench-card">
                         <div class="card-header">
                             <span class="card-title">SECURITY FINDINGS</span>
-                            <span>⚠️</span>
+
                         </div>
                         <div style="font-size: 24px; font-weight: 700; color: var(--accent-amber);" id="stat-findings">3</div>
                     </div>

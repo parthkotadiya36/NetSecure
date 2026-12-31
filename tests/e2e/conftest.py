@@ -1,70 +1,46 @@
-import os
-import pytest
+from contextlib import contextmanager
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
+
+import pytest
 from playwright.sync_api import sync_playwright, Page
 
-# Paths and Config
 BASE_DIR = Path(__file__).resolve().parents[2]
 SCREENSHOT_DIR = BASE_DIR / "test-artifacts" / "screenshots"
-FIXTURE_XML_PATH = BASE_DIR / "tests" / "fixtures" / "sample_nmap.xml"
+BACKEND_URL = "http://127.0.0.1:8000/api"
 
-FRONTEND_URL = os.getenv("FRONTEND_URL", "http://127.0.0.1:5173")
-BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
+
+@contextmanager
+def static_site(folder):
+    """Bind an ephemeral loopback port. Never use a running app or a real database."""
+    handler = partial(SimpleHTTPRequestHandler, directory=str(BASE_DIR / folder))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}"
+        finally:
+            server.shutdown()
+            worker.join()
 
 
 @pytest.fixture(scope="session")
 def frontend_url():
-    """Return configured frontend URL."""
-    return FRONTEND_URL.rstrip("/")
+    with static_site("frontend") as url:
+        yield url
+
+
+@pytest.fixture(scope="session")
+def ensure_demo_server():
+    with static_site("demo") as url:
+        yield url
 
 
 @pytest.fixture(scope="session")
 def backend_url():
-    """Return configured backend API URL."""
-    return f"{BACKEND_URL.rstrip('/')}/api"
-
-
-import socket
-import subprocess
-import time
-
-@pytest.fixture(scope="session", autouse=True)
-def ensure_servers():
-    """Ensure backend and frontend servers are running for E2E tests."""
-    processes = []
-    
-    # Check Backend (8000)
-    s = socket.socket()
-    if s.connect_ex(("127.0.0.1", 8000)) != 0:
-        backend_proc = subprocess.Popen(
-            ["venv/bin/uvicorn", "backend.app.main:app", "--host", "127.0.0.1", "--port", "8000"],
-            cwd=str(BASE_DIR),
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(backend_proc)
-    s.close()
-
-    # Check Frontend (5173)
-    s = socket.socket()
-    if s.connect_ex(("127.0.0.1", 5173)) != 0:
-        frontend_proc = subprocess.Popen(
-            ["python3", "-m", "http.server", "5173", "-d", "frontend"],
-            cwd=str(BASE_DIR),
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(frontend_proc)
-    s.close()
-
-    if processes:
-        time.sleep(1.5)  # Wait for servers to spin up
-
-    yield
-
-    for proc in processes:
-        proc.terminate()
-        proc.wait()
+    return BACKEND_URL
 
 
 @pytest.fixture(scope="session")
@@ -77,11 +53,24 @@ def browser_instance():
 
 
 @pytest.fixture
-def context(browser_instance):
+def context(browser_instance, frontend_url, ensure_demo_server):
     """Function-scoped browser context."""
     context = browser_instance.new_context(
         viewport={"width": 1440, "height": 900}
     )
+    # Individual page.route mocks take priority over these safe defaults.
+    def local_only(route):
+        url = route.request.url
+        if url.startswith((frontend_url + "/", ensure_demo_server + "/")):
+            route.continue_()
+        elif url == BACKEND_URL + "/health":
+            route.fulfill(json={"status": "ok"})
+        elif url == BACKEND_URL + "/scans/" and route.request.method == "GET":
+            route.fulfill(json=[])
+        else:
+            route.abort()
+
+    context.route("**/*", local_only)
     yield context
     context.close()
 

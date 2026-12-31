@@ -42,7 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Determine Current Page & Render Content
     const path = window.location.pathname;
     
-    if (path.includes('index.html') || path.endsWith('/demo/') || path.endsWith('/demo')) {
+    renderDemoLinks();
+    if (document.getElementById('recent-scans-body')) {
         renderDemoDashboard();
     } else if (path.includes('scan.html')) {
         initDemoScanForm();
@@ -58,6 +59,7 @@ function renderDemoDashboard() {
     const demoData = window.NETSECURE_DEMO_DATA;
     const scans = demoData.scans;
 
+    mountDrift(scans, demoComparison, true);
     const totalEl = document.getElementById('stat-total');
     const completedEl = document.getElementById('stat-completed');
     const findingsEl = document.getElementById('stat-findings');
@@ -85,14 +87,22 @@ function renderDemoDashboard() {
         });
     }
 
-    // Populate recent targets list in sidebar
+}
+
+function renderDemoLinks() {
+    const scans = window.NETSECURE_DEMO_DATA.scans;
+    // Keep sidebar links usable on every demo page.
     const recentTargetsList = document.getElementById('recent-targets-list');
     if (recentTargetsList) {
         recentTargetsList.innerHTML = '';
         const uniqueTargets = [...new Set(scans.map(s => s.target))];
         uniqueTargets.forEach(target => {
             const li = document.createElement('li');
-            li.innerHTML = `<a class="target-link" style="color: var(--accent-blue); cursor: pointer;" onclick="window.location.href='results.html?id=demo-scan-1001'">${escapeHtml(target)}</a>`;
+            const a = document.createElement('a');
+            a.href = 'results.html?id=' + encodeURIComponent(scans.find(r => r.target === target).id);
+            a.className = 'target-link';
+            a.textContent = target;
+            li.append(a);
             recentTargetsList.appendChild(li);
         });
     }
@@ -114,7 +124,32 @@ function initDemoScanForm() {
 
 // Render Assessment Results View
 function renderDemoResults() {
-    const activeScan = window.NETSECURE_DEMO_DATA.activeScan;
+    const { scans, activeScan } = window.NETSECURE_DEMO_DATA;
+    const id = new URLSearchParams(location.search).get('id') || activeScan.id;
+    const selected = scans.find(row => row.id === id);
+    // Only the first sample has a full report. Never substitute unrelated evidence.
+    if (id !== activeScan.id) {
+        document.getElementById('btn-report').hidden = true;
+        const workspace = document.querySelector('.page-workspace');
+        if (!selected) {
+            workspace.textContent = 'This sample does not exist. Choose a report from History.';
+            return;
+        }
+        for (const [key, value] of Object.entries({
+            'summary-target': selected.target, 'summary-status': selected.status,
+            'summary-profile': selected.scan_profile, 'summary-time': formatDate(selected.completed_at),
+            'stat-hosts': selected.hosts_count, 'stat-ports': selected.ports_count,
+            'stat-findings': selected.findings_count
+        })) document.getElementById(key).textContent = value;
+        document.getElementById('network-vis-container').closest('.workbench-card').remove();
+        const note = document.getElementById('findings-list').closest('.workbench-card');
+        note.textContent = 'This archive entry contains summary counts only. ';
+        const full = document.createElement('a');
+        full.textContent = 'Open the detailed example →';
+        full.href = 'results.html?id=' + encodeURIComponent(activeScan.id);
+        note.append(full);
+        return;
+    }
 
     // Set Summary Headers
     const targetEl = document.getElementById('summary-target');
