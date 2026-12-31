@@ -6,17 +6,17 @@
     <title>NetSecure - Security Assessment Report (Demo)</title>
     <style>
         :root {
-            --bg-color: #0d1117;
-            --card-bg: #161b22;
-            --border-color: #30363d;
-            --text-color: #c9d1d9;
-            --heading-color: #f0f6fc;
-            --accent-color: #58a6ff;
+            --bg-color: white;
+            --card-bg: #ffffff;
+            --border-color: #dce2ef;
+            --text-color: #34426a;
+            --heading-color: #18203e;
+            --accent-color: #4841cb;
             
-            --severity-high: #f85149;
+            --severity-high: #b6243c;
             --severity-medium: #d29922;
             --severity-low: #3fb950;
-            --severity-info: #58a6ff;
+            --severity-info: #4841cb;
         }
 
         body {
@@ -125,15 +125,15 @@
         .badge.high { background-color: var(--severity-high); color: #fff; }
         .badge.medium { background-color: var(--severity-medium); color: #000; }
         .badge.low { background-color: var(--severity-low); color: #000; }
-        .badge.informational { background-color: var(--severity-info); color: #000; }
+        .badge.informational { background-color: var(--severity-info); color: white; }
 
         .evidence-box {
-            background-color: #0d1117;
+            background-color: #f5f7fc;
             border: 1px solid var(--border-color);
             padding: 10px;
             font-family: monospace;
             font-size: 12px;
-            color: #79c0ff;
+            color: #3731b0;
             margin: 10px 0;
             white-space: pre-wrap;
             border-radius: 4px;
@@ -162,13 +162,13 @@
             padding-top: 20px;
             border-top: 1px solid var(--border-color);
             font-size: 11px;
-            color: #8b949e;
+            color: #566580;
             text-align: center;
         }
 
         .print-btn {
             background-color: var(--accent-color);
-            color: #0d1117;
+            color: white;
             border: none;
             padding: 8px 16px;
             border-radius: 4px;
@@ -181,7 +181,7 @@
 
         .header { flex-wrap: wrap; gap: 12px; }
         .report-container { overflow-wrap: anywhere; }
-        .back-link { display: block; margin-bottom: 14px; color: #9bd7fb; }
+        .back-link { display: block; margin-bottom: 14px; color: #4841cb; }
         @media (max-width: 580px) {
             body { padding: 10px; }
             .report-container { padding: 14px; }
