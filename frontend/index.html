@@ -51,6 +51,33 @@
             </div>
 
             <div id="dashboard-content" class="hidden">
+
+                <!-- Metrics -->
+
+                <div class="overview-stats">
+                    <div style="background: var(--bg-surface-alt); padding: 16px; border: 1px solid var(--border);">
+                        <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">Total Scans</div>
+                        <div id="stat-total" class="mono-text" style="font-size: 24px; color: #fff;">0</div>
+                        <svg aria-hidden="true" class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z M9 11h6 M9 15h6"/></svg>
+                    </div>
+                    <div style="background: var(--bg-surface-alt); padding: 16px; border: 1px solid var(--border); border-bottom: 3px solid var(--success);">
+                        <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">Completed</div>
+                        <div id="stat-completed" class="mono-text" style="font-size: 24px; color: #fff;">0</div>
+                        <svg aria-hidden="true" class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M8 12l3 3 5-6"/></svg>
+                    </div>
+                    <div style="background: var(--bg-surface-alt); padding: 16px; border: 1px solid var(--border); border-bottom: 3px solid var(--accent);">
+                        <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">Running</div>
+                        <div id="stat-running" class="mono-text" style="font-size: 24px; color: #fff;">0</div>
+                        <svg aria-hidden="true" class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h5l3-8 3 16 3-8h4"/></svg>
+                    </div>
+                    <div style="background: var(--bg-surface-alt); padding: 16px; border: 1px solid var(--border); border-bottom: 3px solid var(--error);">
+                        <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">Failed</div>
+                        <div id="stat-failed" class="mono-text" style="font-size: 24px; color: #fff;">0</div>
+                        <svg aria-hidden="true" class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l10 19H2z M12 9v5 M12 17v.2"/></svg>
+                    </div>
+                </div>
+
+
                 <section id="drift-panel" class="drift" aria-label="Historical comparison" hidden>
                     <div class="drift-head">
                         <span class="eyebrow">REPORT COMPARISON &nbsp; / &nbsp; K-NN</span>
@@ -69,33 +96,12 @@
                     </div>
                     <details id="drift-explain" hidden>
                         <summary>How to read this comparison</summary>
-                        <p>All bars share one count scale. A white tick marks its historical median when available.
+                        <p>All bars share one count scale. A dark tick marks its historical median when available.
                         The nearest-neighbor model compares the three counts together.
                         <span id="drift-rank"></span>A small tail fraction means the combination is unusual in this history. It does not estimate the probability of an attack.</p>
                         <p>The JSON export includes aggregate counts without identifiers. Check it before sharing.</p>
                     </details>
                 </section>
-                <!-- Metrics -->
-                <div class="section-title">Assessment totals</div>
-                <div class="overview-stats">
-                    <div style="background: var(--bg-surface-alt); padding: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">Total Scans</div>
-                        <div id="stat-total" class="mono-text" style="font-size: 24px; color: #fff;">0</div>
-                    </div>
-                    <div style="background: var(--bg-surface-alt); padding: 16px; border: 1px solid var(--border); border-bottom: 3px solid var(--success);">
-                        <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">Completed</div>
-                        <div id="stat-completed" class="mono-text" style="font-size: 24px; color: #fff;">0</div>
-                    </div>
-                    <div style="background: var(--bg-surface-alt); padding: 16px; border: 1px solid var(--border); border-bottom: 3px solid var(--accent);">
-                        <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">Running</div>
-                        <div id="stat-running" class="mono-text" style="font-size: 24px; color: #fff;">0</div>
-                    </div>
-                    <div style="background: var(--bg-surface-alt); padding: 16px; border: 1px solid var(--border); border-bottom: 3px solid var(--error);">
-                        <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">Failed</div>
-                        <div id="stat-failed" class="mono-text" style="font-size: 24px; color: #fff;">0</div>
-                    </div>
-                </div>
-
                 <div class="flex justify-between items-center" style="margin-bottom: 12px;">
                     <div class="section-title" style="margin-bottom: 0; border: none; padding: 0;">Recent Assessments</div>
                     <a href="scan.html" class="btn btn-primary" style="font-size: 11px; padding: 4px 12px;">New Assessment</a>
