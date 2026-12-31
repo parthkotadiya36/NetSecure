@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NetSecure - Assessment History (Demo)</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/workbench.css">
 </head>
 <body>
     <!-- Demo Mode Top Disclaimer Banner -->
@@ -18,25 +19,25 @@
         <nav class="nav-rail">
             <div class="brand-section">
                 <div class="brand-title">
-                    <span class="brand-icon">🛡️</span> NetSecure
+                    <span class="brand-icon" aria-hidden="true">N</span> NetSecure
                 </div>
-                <div class="brand-subtitle">Workbench <span class="demo-badge-inline">DEMO</span></div>
+                <div class="brand-subtitle">Assessment workspace</div>
             </div>
             
             <ul class="nav-list">
                 <li class="nav-item">
                     <a href="index.html">
-                        <span>📊</span> Overview
+                        Overview
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="scan.html">
-                        <span>🎯</span> New Assessment
+                        New Assessment
                     </a>
                 </li>
                 <li class="nav-item active">
                     <a href="history.html">
-                        <span>📜</span> History
+                        History
                     </a>
                 </li>
             </ul>
@@ -77,7 +78,7 @@
                         <span class="badge info">DEMO MODE</span>
                     </div>
 
-                    <table class="data-table">
+                    <div class="table-wrapper" tabindex="0" role="region" aria-label="Saved assessments"><table class="data-table">
                         <thead>
                             <tr>
                                 <th>Scan ID</th>
@@ -91,7 +92,7 @@
                         <tbody id="history-body">
                             <!-- Populated via demo-data.js -->
                         </tbody>
-                    </table>
+                    </table></div>
                 </div>
             </div>
         </main>
