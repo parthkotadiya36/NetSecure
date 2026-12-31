@@ -74,11 +74,15 @@
             <div class="page-workspace">
                 <div class="workbench-card">
                     <div class="card-header">
-                        <span class="card-title">ASSESSMENT HISTORY ARCHIVE</span>
+                        <span class="card-title">Assessment history</span>
                         <span class="badge info">DEMO MODE</span>
                     </div>
 
-                    <div class="table-wrapper" tabindex="0" role="region" aria-label="Saved assessments"><table class="data-table">
+                    <div class="filter-row">
+                    <input type="search" id="history-filter" placeholder="Search by target, status or profile" aria-label="Search saved assessments">
+                    <span id="match-count" role="status"></span>
+                </div>
+                <div class="table-wrapper" tabindex="0" role="region" aria-label="Saved assessments"><table class="data-table">
                         <thead>
                             <tr>
                                 <th>Scan ID</th>
@@ -100,5 +104,26 @@
 
     <script src="js/demo-data.js"></script>
     <script src="js/app.js"></script>
+    <script>
+        // Reapply the current query when asynchronous history updates replace rows.
+        const filter = document.getElementById('history-filter');
+        const historyRows = document.getElementById('history-body');
+        function filterHistory() {
+            const query = filter.value.trim().toLowerCase();
+            let matches = 0;
+            for (const row of historyRows.rows) {
+                if (row.cells.length < 2) continue;
+                const fields = Array.from(row.cells).slice(0, -1);
+                row.hidden = !fields.some(cell => cell.textContent.toLowerCase().includes(query));
+                if (!row.hidden) matches++;
+            }
+            document.getElementById('match-count').textContent = query && !matches
+                ? 'No matches. Try another search.'
+                : matches + (matches === 1 ? ' assessment' : ' assessments');
+        }
+        filter.addEventListener('input', filterHistory);
+        new MutationObserver(filterHistory).observe(historyRows, {childList: true});
+        filterHistory();
+    </script>
 </body>
 </html>
