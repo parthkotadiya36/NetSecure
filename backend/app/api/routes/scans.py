@@ -8,10 +8,11 @@ from sqlalchemy.orm import Session
 from backend.app.database.database import get_db
 from backend.app.database.models import Scan, ScanStatus
 from backend.app.database.repositories import create_scan
-from backend.app.schemas.api import ScanRequest, ScanResponse, ScanSummaryResponse, FindingResponse
+from backend.app.schemas.api import ScanRequest, ScanResponse, ScanSummaryResponse, FindingResponse, DriftResponse
 from backend.app.reporting.report_generator import generate_report
 from backend.app.scanner.nmap_runner import validate_target, SCAN_PROFILES
 from backend.app.services.scan_service import ScanService
+from backend.app.services.history import report_drift
 
 router = APIRouter()
 scan_service = ScanService()
@@ -112,3 +113,17 @@ def get_scan_report(scan_id: str, db: Session = Depends(get_db)):
         return report_html
     except Exception as e:
         raise HTTPException(status_code=500, detail="Failed to generate report.")
+
+
+@router.get("/{scan_id}/drift", response_model=DriftResponse)
+def get_report_drift(scan_id: str, db: Session = Depends(get_db)):
+    """Compare an existing report with earlier reports for the same target and profile."""
+    scan = db.get(Scan, scan_id)
+    if scan is None:
+        raise HTTPException(status_code=404, detail="Scan not found")
+    if scan.status != ScanStatus.COMPLETED or scan.started_at is None:
+        raise HTTPException(status_code=409, detail="A completed, dated report is required.")
+    result = report_drift(db, scan)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Scan not found")
+    return result
