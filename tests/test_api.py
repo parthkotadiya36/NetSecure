@@ -26,15 +26,31 @@ def override_get_db():
     finally:
         db.close()
 
-app.dependency_overrides[get_db] = override_get_db
-
 client = TestClient(app)
 
 # Clean DB before each test
 @pytest.fixture(autouse=True)
-def clean_db():
+def clean_db(monkeypatch):
+    monkeypatch.setitem(app.dependency_overrides, get_db, override_get_db)
+    # Fail closed if a future test accidentally dispatches an external process.
+    def block_external(*args, **kwargs):
+        pytest.fail("API tests must supply fixture results, never run external tools")
+
+    monkeypatch.setattr("backend.app.scanner.nmap_runner.NmapRunner.run_scan", block_external)
     Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
+
+@pytest.fixture
+def saved_id():
+    """Seed read-only endpoint tests directly. Never dispatch background work."""
+    from backend.app.database.models import Scan, ScanStatus
+
+    with TestingSessionLocal() as db:
+        db.add(Scan(id="saved", target="10.0.0.1", scan_profile="quick",
+                    status=ScanStatus.COMPLETED))
+        db.commit()
+    return "saved"
+
 
 def test_health_check():
     response = client.get("/api/health")
@@ -84,44 +100,39 @@ def test_create_scan_unauthorized():
     assert response.status_code == 400
     assert "explicitly authorize" in response.json()["detail"]
 
-def test_get_scan_list():
-    # Insert dummy scan
-    client.post("/api/scans/", json={"target": "10.0.0.1", "scan_profile": "quick", "authorize": True})
-    
+def test_get_scan_list(saved_id):
     response = client.get("/api/scans/")
     assert response.status_code == 200
     data = response.json()
     assert isinstance(data, list)
     assert len(data) == 1
+    assert data[0]["id"] == saved_id
     assert data[0]["target"] == "10.0.0.1"
 
-def test_get_scan_by_id():
-    # Insert dummy scan
-    res = client.post("/api/scans/", json={"target": "10.0.0.1", "scan_profile": "quick", "authorize": True})
-    scan_id = res.json()["id"]
 
-    response = client.get(f"/api/scans/{scan_id}")
+def test_get_scan_by_id(saved_id):
+    response = client.get(f"/api/scans/{saved_id}")
     assert response.status_code == 200
-    assert response.json()["id"] == scan_id
+    assert response.json()["id"] == saved_id
+
 
 def test_get_scan_not_found():
     response = client.get("/api/scans/invalid-id")
     assert response.status_code == 404
 
-def test_delete_scan():
-    res = client.post("/api/scans/", json={"target": "10.0.0.1", "scan_profile": "quick", "authorize": True})
-    scan_id = res.json()["id"]
 
-    response = client.delete(f"/api/scans/{scan_id}")
+def test_delete_scan(saved_id):
+    response = client.delete(f"/api/scans/{saved_id}")
     assert response.status_code == 204
-
-    # Verify deleted
-    get_res = client.get(f"/api/scans/{scan_id}")
+    get_res = client.get(f"/api/scans/{saved_id}")
     assert get_res.status_code == 404
 
-def test_get_scan_findings():
-    res = client.post("/api/scans/", json={"target": "10.0.0.1", "scan_profile": "quick", "authorize": True})
-    scan_id = res.json()["id"]
+
+def test_get_scan_findings(saved_id):
+    response = client.get(f"/api/scans/{saved_id}/findings")
+    assert response.status_code == 200
+    assert response.json() == []
+
 
 def test_get_scan_report_not_found():
     response = client.get("/api/scans/invalid-id/report")
