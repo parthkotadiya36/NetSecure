@@ -75,3 +75,20 @@ def test_responsive_layout(context, frontend_url: str):
     
     # Ensure button text is accessible
     expect(mobile_page.locator("#submit-btn")).to_contain_text("Start Assessment")
+
+
+@pytest.mark.parametrize("width", [375, 1440])
+def test_saved_report_drift(page, frontend_url, backend_url, mock_scan_data, width):
+    page.set_viewport_size({"width": width, "height": 900})
+    page.route(backend_url + "/scans/", lambda route: route.fulfill(json=[mock_scan_data]))
+    page.route(backend_url + "/scans/" + mock_scan_data["id"] + "/drift",
+               lambda route: route.fulfill(json={
+                   "status": "unusual", "baseline_size": 9, "minimum_history": 9,
+                   "tail_fraction": 0.1,
+                   "metrics": [{"name": "Findings", "current": 3, "median": 1, "delta": 2}],
+               }))
+    page.goto(frontend_url + "/")
+    expect(page.locator("#drift-status")).to_have_text("Unusual change")
+    expect(page.locator("#drift-bars")).to_contain_text("Median 1 · +2")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert not page.console_errors

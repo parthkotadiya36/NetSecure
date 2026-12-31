@@ -1,27 +1,7 @@
+import json
 import pytest
-import subprocess
-import time
-import socket
 from playwright.sync_api import Page, expect
 
-@pytest.fixture(scope="module", autouse=True)
-def ensure_demo_server():
-    """Starts a local HTTP server for the demo/ directory on port 5174."""
-    soc = socket.socket()
-    port = 5174
-    is_open = soc.connect_ex(('127.0.0.1', port)) == 0
-    soc.close()
-    
-    proc = None
-    if not is_open:
-        proc = subprocess.Popen(['python3', '-m', 'http.server', str(port), '-d', 'demo'])
-        time.sleep(1)
-        
-    yield f"http://127.0.0.1:{port}"
-    
-    if proc:
-        proc.terminate()
-        proc.wait()
 
 def test_demo_dashboard_and_isolation(page: Page, ensure_demo_server):
     demo_base_url = ensure_demo_server
@@ -98,3 +78,25 @@ def test_demo_history_page(page: Page, ensure_demo_server):
 
     expect(page.locator("#history-body tr")).to_have_count(3)
     expect(page.locator("#history-body tr").first).to_contain_text("demo.internal")
+
+
+@pytest.mark.parametrize("width", [375, 1440])
+def test_drift_demo_navigation_and_export(page, ensure_demo_server, width):
+    page.set_viewport_size({"width": width, "height": 900})
+    page.goto(ensure_demo_server + "/")
+    expect(page.locator("#drift-status")).to_have_text("Unusual change")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    selector = page.locator("#drift-report")
+    selector.select_option("demo-scan-0999")
+    expect(page.locator("#drift-status")).to_have_text("Building a baseline")
+    selector.select_option("demo-scan-1000")
+    expect(page.locator("#drift-status")).to_have_text("Within the usual range")
+    with page.expect_download() as captured:
+        page.click("#drift-save")
+    document = json.loads(captured.value.path().read_text())
+    assert document["status"] == "typical"
+    assert "192.168" not in str(document)
+    page.click("#drift-link")
+    expect(page.locator("#summary-target")).to_have_text("192.168.56.1")
+    expect(page.locator("#btn-report")).to_be_hidden()
+    assert not page.console_errors
