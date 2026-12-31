@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         
         // Calculate stats
         const total = scans.length;
+        mountDrift(scans, id => fetchApi(`/scans/${encodeURIComponent(id)}/drift`));
         const completed = scans.filter(s => s.status === 'COMPLETED').length;
         const running = scans.filter(s => s.status === 'RUNNING' || s.status === 'PENDING').length;
         const failed = scans.filter(s => s.status === 'FAILED').length;

@@ -121,7 +121,12 @@ async function loadWorkbenchContext() {
             recentTargetsList.innerHTML = '';
             uniqueTargets.forEach(target => {
                 const li = document.createElement('li');
-                li.innerHTML = `<a class="target-link" onclick="handleTargetClick('${escapeHtml(target)}')">${escapeHtml(target)}</a>`;
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'target-link';
+                button.textContent = target;
+                button.addEventListener('click', () => handleTargetClick(target));
+                li.append(button);
                 recentTargetsList.appendChild(li);
             });
         } else {
